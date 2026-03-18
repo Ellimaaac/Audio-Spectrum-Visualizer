@@ -123,8 +123,8 @@ Configure how the application behaves on launch:
 - AIFF / AIF
 - MP3
 - M4A
-- AAC
-- OPUS
+- AAC (long load bc of Windows)
+- OPUS (long load bc of Windows)
 - WMA
 
 Both mono and stereo files are supported.
