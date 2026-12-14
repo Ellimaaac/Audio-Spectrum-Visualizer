@@ -20,7 +20,7 @@
   <span> | </span>
   <a href="#spectrum">Equalizer</a>
   <span> | </span>
-  <a href="#Keyboard-shortcuts">Shortcuts</a>
+  <a href="#keyboard-shortcuts">Shortcuts</a>
   <span> | </span>
   <a href="#os-build">OS-Build</a>
   <span> | </span>
@@ -40,26 +40,49 @@ The spectrum reacts live to the currently playing audio.
 
 ## Features
 
-- Play local audio files (WAV, and others depending on backend)
-- Music library panel on the left
-- **Resizable sidebar**, with width saved between menu actions
-- Waveform display of the loaded audio
-- **Real-time frequency spectrum visualization**
-- Playback controls (play, pause, stop, seek)
-- Volume and playback speed control
-- Persistent user settings (themes, music folder, music running, etc... (look inside parameter button)
+- Native stereo playback for stereo files, with mono file support.
+- Real-time frequency spectrum and overview waveform.
+- Expandable music library with list and cover-art grid views.
+- Full track names with multiline labels in grid view.
+- Recursive search across the music library.
+- Theme-colored highlighting of the current track, including Rainbow mode.
+- Direct right-click access to technical audio information without changing the playing track.
+- Play, pause, stop, seek, previous/next track, shuffle and repeat modes.
+- Volume, playback speed and fade-in/out controls.
+- 10-band equalizer, 15 audio effects and 8 built-in FX presets.
+- Background preloading of eligible upcoming tracks.
+- Persistent settings, last-track restoration and playback position memory.
+- English and French interface, color themes and fullscreen mode.
 
 ## Interface Overview
 
-- **Left panel**: library and file navigation  
-- **Top area**: color themes, settings, equalizer access, waveform  
-- **Center panel**: real-time spectrum analyzer  
-- **Bottom bar**: playback controls, time, volume, speed  
+- **Left panel**: music library, folder navigation, search and grid/list toggle.
+- **Top area**: color themes, equalizer, FX, settings and application information.
+- **Center panel**: track title, optional waveform and real-time spectrum analyzer.
+- **Bottom bar**: playback controls, seeking, shuffle, repeat, volume and speed.
+
+## Music Library
+
+Choose a music folder or load an individual audio file. Drag the divider between the library and the visualizer to resize the sidebar. The width can be remembered between sessions.
+
+Switch between list and grid views using the button beside the search field. Grid view displays embedded cover art when available, with fallback icons for folders and tracks. The current track is highlighted using the active theme color, making it easier to locate during playback.
+
+### Audio Information
+
+Right-click a track in either view to open its information window directly. Playback does not need to be stopped or switched to that track.
+
+Available fields depend on the file and decoder:
+
+- File name, path, size and duration.
+- Format, codec, sample rate, channel count and channel layout.
+- Bit depth and bitrate when reported.
+- Embedded title, artist, album, date, track number and genre when available.
+- Playback sample rate and channels for the currently loaded track.
 
 ## Settings
 
 The **Settings** panel allows you to customize the player’s behavior, appearance, audio engine, and spectrum visualization.  
-All settings are persistent and restored on the next application launch.
+User preferences are saved and restored on the next application launch.
 
 ### General
 
@@ -123,34 +146,73 @@ Configure how the application behaves on launch:
 - AIFF / AIF
 - MP3
 - M4A
-- AAC (long load bc of Windows)
-- OPUS (long load bc of Windows)
+- AAC (short loading bc of Windows)
+- OPUS (short loading bc of Windows)
 - WMA
 
-Both mono and stereo files are supported.
-Sample rates are handled automatically or can be overridden in settings.
+Mono and stereo files are supported. Sample rates are handled automatically or can be overridden in settings. Format compatibility depends on SoundFile/libsndfile and FFmpeg availability; some compressed formats may take longer to decode.
 
-## FX 
-- Off – No processing
-- Reverb 
-- Echo
-- Vibrato
-- Chorus 
-- Flanger 
-- Tremolo 
-- Overdrive 
-- Bitcrusher 
+## FX
+
+Use the FX button to cycle effects, or open its dropdown to select an effect directly. **FX settings** provides a mix/intensity control for compatible effects.
+
+| Effect | Description |
+|---|---|
+| Off | Bypass audio effects |
+| Reverb | Reverberation |
+| Echo | Delayed repetitions |
+| Vibrato | Pitch modulation |
+| Chorus | Layered modulated sound |
+| Flanger | Short modulated delay |
+| Tremolo | Amplitude modulation |
+| Overdrive | Nonlinear saturation |
+| Bitcrusher | Reduced bit depth and sampling resolution |
+| Bass Boost | Enhanced low frequencies |
+| Low-pass | Attenuated high frequencies |
+| High-pass | Attenuated low frequencies |
+| Compressor | Reduced dynamic range |
+| Stereo Widener | Expanded stereo image |
+| Auto Pan | Automatic left/right movement |
+| Tape Saturation | Soft analog-style saturation |
+
+### FX Presets
+
+Available from **FX → Presets**:
+
+| Preset | Effect |
+|---|---|
+| Warm Bass | Bass Boost |
+| Soft Treble | Low-pass |
+| Clean Voice | High-pass |
+| Wide Stereo | Stereo Widener |
+| Night Listening | Compressor |
+| Vintage Tape | Tape Saturation |
+| Dream Echo | Echo |
+| Spacious Reverb | Reverb |
+
+Presets select one effect and its mix setting. Effects are not stacked simultaneously.
 
 ## Equalizer
-A built-in 10-band graphic equalizer.
 
-## Keyboard shortcuts
+A built-in 10-band graphic equalizer with frequency bands from 31 Hz to 16 kHz, stereo processing, preamp and peak-limiter protection.
 
-| Keycaps | Function |
+## Performance
+
+- Vectorized NumPy audio interpolation and cached spectrum calculations.
+- Decoded audio cache limited to three tracks and 192 MiB.
+- Bounded cover-art cache and background cover extraction.
+- Batched grid creation and debounced library search.
+- Background metadata retrieval and periodic playback-position saving.
+- Next-track preloading for files with an estimated decoded size of up to 64 MiB. Preloading is skipped in shuffle and repeat-one modes, and when the decoded size cannot be determined. This reduces loading delays but does not guarantee gapless playback.
+
+## Keyboard Shortcuts
+
+| Key | Function |
 |---|---|
-| Space bar |  play?pause the music |
-| F |  On/Off Full screen   |
-| Tab |  Open/Close the music menu on the left   |
+| Space | Play / pause (outside text inputs) |
+| F | Toggle fullscreen |
+| Esc | Exit fullscreen |
+| Tab | Open / close the music library |
 
 ## OS-Build
 
@@ -158,9 +220,10 @@ A built-in 10-band graphic equalizer.
 |---|---|
 | Github Release | [Here](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases) |
 | Windows 10 or above | [Windows Build](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/Win10%2B/Audio.Spectrum.Windows.10+.zip)  |
-| Mac | [MacOS Build](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/MacOS/AudioSpectrumVisualizer-macOS.zip)  |
+| Mac | [MacOS Build - previous version](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/MacOS/AudioSpectrumVisualizer-macOS.zip)  |
 
-coming soon...
+Existing release links may point to older versions. See the release notes for the version and platform compatibility.
+
 
 ## Demo
 [First Demo](vid/version1) (coming soon)
