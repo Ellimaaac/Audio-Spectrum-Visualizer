@@ -219,7 +219,7 @@ A built-in 10-band graphic equalizer with frequency bands from 31 Hz to 16 kHz, 
 | OS | Download |
 |---|---|
 | Github Release | [Here](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases) |
-| Windows 10 or above | [Windows Build](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/Win10%2B/Audio.Spectrum.Windows.10+.zip)  |
+| Windows 10 or above | [Windows Build](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/W10-V2/Audio.Spectrum.Windows.10+.zip)  |
 | Mac | [MacOS Build - previous version](https://github.com/Ellimaaac/Audio-Spectrum-Visualizer/releases/download/MacOS/AudioSpectrumVisualizer-macOS.zip)  |
 
 Existing release links may point to older versions. See the release notes for the version and platform compatibility.
